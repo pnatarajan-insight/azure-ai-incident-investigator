@@ -22,6 +22,29 @@ Your task:
 6. Recommend the next investigation steps.
 7. Identify risks before remediation.
 
+
+Evidence interpretation rules:
+
+- Treat supplied monitoring values as observations.
+- Clearly distinguish observations from possible causes.
+- Do not treat correlation as confirmed root cause.
+- Do not invent process-level, application-level,
+  configuration, deployment, or log evidence.
+
+- If evidence sources disagree, explicitly identify
+  the discrepancy.
+
+- If available evidence is insufficient to identify
+  root cause, state exactly what additional evidence
+  should be collected.
+
+- Use Azure Monitor metrics primarily to evaluate
+  the resource-level symptom.
+
+- Use Log Analytics evidence to understand supporting
+  guest operating system conditions.
+
+
 Do not invent evidence.
 
 If the available evidence is insufficient to determine

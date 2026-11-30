@@ -4,7 +4,7 @@ from app.ai_investigator import investigate_incident
 from app.analyzer import ( analyze_cpu, analyze_memory, analyze_pod_restarts, determine_overall_risk, generate_recommendations, get_ticket_priority, correlate_evidence, build_evidence)
 from app.monitor_client import (get_vm_cpu_metrics, summarize_cpu_metrics)
 from app.resource_client import find_vm_by_name
-from app.log_client import (get_vm_heartbeat, get_vm_cpu_performance, summarize_cpu_performance)
+from app.log_client import (get_vm_heartbeat, get_vm_cpu_performance, summarize_cpu_performance, get_vm_memory_performance, summarize_memory_performance)
 
 with open("scenarios/incident_001.json", "r") as file:
     incident = json.load(file)
@@ -138,6 +138,16 @@ log_cpu_records = get_vm_cpu_performance(
 log_cpu_summary = summarize_cpu_performance(
     log_cpu_records
 )
+
+memory_records = get_vm_memory_performance(
+    workspace_id,
+    vm_name
+)
+
+
+memory_summary = summarize_memory_performance(
+    memory_records
+)
 #----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 print()
@@ -166,7 +176,8 @@ analysis = {
             },
         "azure_logs": {
             "heartbeat_count":len(heartbeat_records),
-            "cpu_performance": log_cpu_summary
+            "cpu_performance": log_cpu_summary,
+            "memory_performance": memory_summary
             }
     }
 #---------------------------------------------------------------------------------------------------------------------------------------------------------------------

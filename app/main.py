@@ -4,6 +4,7 @@ from app.ai_investigator import investigate_incident
 from app.analyzer import ( analyze_cpu, analyze_memory, analyze_pod_restarts, determine_overall_risk, generate_recommendations, get_ticket_priority, correlate_evidence, build_evidence)
 from app.monitor_client import (get_vm_cpu_metrics, summarize_cpu_metrics)
 from app.resource_client import find_vm_by_name
+from app.log_client import (get_vm_heartbeat, get_vm_cpu_performance, summarize_cpu_performance)
 
 with open("scenarios/incident_001.json", "r") as file:
     incident = json.load(file)
@@ -76,6 +77,10 @@ evidence = build_evidence(incident)
 #resource_id = "/subscriptions/df05ac71-5d40-4c99-9789-aa269970a25f/resourceGroups/peru-main-rg/providers/Microsoft.Compute/virtualMachines/ubuntu-testvm01"
 #region = "eastus"
 
+#------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+# Azure Resource Discovery
+
 vm_name = "ubuntu-testvm01"
 
 subscription_ids = [
@@ -101,6 +106,11 @@ resource_details = matches[0]
 
 resource_id = resource_details["resource_id"]
 region = resource_details["region"]
+#----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+#----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+# Azure Monitor Metrics
 
 cpu_metrics = get_vm_cpu_metrics(
     resource_id,
@@ -108,6 +118,27 @@ cpu_metrics = get_vm_cpu_metrics(
 )
 
 cpu_summary = summarize_cpu_metrics(cpu_metrics)
+#----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+#----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+#Log Analytics Evidence
+workspace_id = "b2215370-51e8-4c04-ae08-96e3ad400858"
+
+heartbeat_records = get_vm_heartbeat(
+    workspace_id,
+    vm_name
+)
+
+log_cpu_records = get_vm_cpu_performance(
+    workspace_id,
+    vm_name
+)
+
+log_cpu_summary = summarize_cpu_performance(
+    log_cpu_records
+)
+#----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 print()
 
@@ -121,6 +152,9 @@ for item in evidence:
             f"[{item['source']}]"
         )
 
+#---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+#Combined Investigation Context
 analysis = {
         "findings": findings,
         "overall_risk": overall_risk,
@@ -129,14 +163,27 @@ analysis = {
         "evidence": evidence,
         "azure_monitor": {
             "cpu": cpu_summary
+            },
+        "azure_logs": {
+            "heartbeat_count":len(heartbeat_records),
+            "cpu_performance": log_cpu_summary
             }
     }
+#---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
 
 print(f"\nEvidence Items Collected: {len(evidence)}")
 
 print()
+
+#---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+# AI Investigation
+ai_result = investigate_incident(
+        incident,
+        analysis
+        )
 
 print("AI Incident Investigation")
 
@@ -146,10 +193,5 @@ print("Sending incident evidence to Azure OpenAI...")
 
 print()
 
-ai_result = investigate_incident(
-        incident,
-        analysis
-        )
-
 print(ai_result)
-
+#--------------------------------------------------------------------------------------------------------------------------------------------------------------------

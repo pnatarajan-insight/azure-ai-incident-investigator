@@ -1,18 +1,20 @@
 KB002 - Azure VM High Memory Utilization
-Keywords: vm, memory, high memory, available memory, performance
+Resource-Type: virtual-machine
+Issue-Type: high-memory
+Keywords: memory, high memory, low memory, available memory, memory pressure, memory utilization
 
 Symptoms
 Available memory becomes critically low.
 Application performance might degrade.
-Memory pressure might result in application instability.
+Memory pressure might cause workload instability.
 Investigation Procedure
-Review memory telemetry.
+Review guest memory telemetry.
 Identify memory-intensive processes.
-Check application logs.
+Review application logs.
 Check recent deployments.
-Validate whether memory consumption is increasing continuously.
+Determine whether memory consumption is continuously increasing.
 Remediation Guidance
-Do not restart production workloads without validating the affected process and required approval.
+Do not restart production workloads without identifying the affected workload and obtaining required approval.
 
 Escalation
-Escalate to the application/support team if infrastructure evidence doesn't explain application memory consumption.
+Escalate to the application/support team if infrastructure evidence doesn't explain the memory consumption.

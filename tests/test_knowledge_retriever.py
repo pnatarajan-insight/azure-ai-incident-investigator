@@ -3,26 +3,65 @@ from app.knowledge_retriever import (
 )
 
 
-best_kb = get_best_knowledge(
-    "azure vm high cpu"
-)
+test_queries = [
+
+    "Azure VM high CPU",
+
+    "Virtual machine processor utilization above 90%",
+
+    "Azure VM high memory",
+
+    "AKS pod CrashLoopBackOff",
+
+    "Azure VPN BGP disconnected",
+
+    "Azure Storage account latency"
+]
 
 
-print()
-print("Best Knowledge Article")
-print("======================")
+for query in test_queries:
 
-
-if best_kb:
+    print()
+    print("=" * 60)
 
     print(
-        f"Article: {best_kb['file_name']}"
+        f"Query: {query}"
+    )
+
+    print("=" * 60)
+
+    result = get_best_knowledge(
+        query
     )
 
     print(
-        f"Score: {best_kb['score']}"
+        f"Status : {result['retrieval_status']}"
     )
 
-else:
+    print(
+        f"Article: {result['article']}"
+    )
 
-    print("No suitable knowledge found.")
+    print(
+        f"Score  : {result['relevance_score']}"
+    )
+
+    if (
+        result["retrieval_status"]
+        == "matched"
+    ):
+
+        print(
+            f"Issue Type: {result['issue_type']}"
+        )
+
+        print(
+            "Matched Keywords:",
+            result["matched_keywords"]
+        )
+
+    else:
+
+        print(
+            f"Reason: {result['message']}"
+        )

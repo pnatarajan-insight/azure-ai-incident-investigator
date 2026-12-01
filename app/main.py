@@ -5,6 +5,7 @@ from app.analyzer import ( analyze_cpu, analyze_memory, analyze_pod_restarts, de
 from app.monitor_client import (get_vm_cpu_metrics, summarize_cpu_metrics)
 from app.resource_client import find_vm_by_name
 from app.log_client import (get_vm_heartbeat, get_vm_cpu_performance, summarize_cpu_performance, get_vm_memory_performance, summarize_memory_performance)
+from app.knowledge_retriever import ( get_best_knowledge)
 
 with open("scenarios/incident_001.json", "r") as file:
     incident = json.load(file)
@@ -150,6 +151,34 @@ memory_summary = summarize_memory_performance(
 )
 #----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+#----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+# Knowledge Retrieval
+knowledge_query = (
+    f"{incident['short_description']} "
+    f"{incident['azure_resource_type']}"
+)
+
+best_kb = get_best_knowledge(
+    knowledge_query
+)
+
+if best_kb:
+
+    knowledge_context = {
+        "article": best_kb["file_name"],
+        "relevance_score": best_kb["score"],
+        "matched_words": best_kb["matched_words"],
+        "content": best_kb["content"]
+    }
+
+else:
+
+    knowledge_context = {
+        "article": None,
+        "message": "No relevant internal knowledge article found."
+    }
+#----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 print()
 
 print("Collected Evidence")
@@ -178,7 +207,8 @@ analysis = {
             "heartbeat_count":len(heartbeat_records),
             "cpu_performance": log_cpu_summary,
             "memory_performance": memory_summary
-            }
+            },
+        "knowledge": knowledge_context
     }
 #---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 

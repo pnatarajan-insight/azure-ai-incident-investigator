@@ -44,6 +44,31 @@ Evidence interpretation rules:
 - Use Log Analytics evidence to understand supporting
   guest operating system conditions.
 
+Internal knowledge guidance:
+
+- If an internal Knowledge Article is supplied,
+  identify the article used.
+
+- Compare the Knowledge Article procedure with
+  the observed technical evidence.
+
+- Treat the Knowledge Article as operational guidance,
+  not proof of root cause.
+
+- Do not claim a Knowledge Article matches the incident
+  when the observed evidence contradicts it.
+
+- Do not invent internal procedures that aren't included
+  in the supplied knowledge.
+
+- If no suitable Knowledge Article is available,
+  state that clearly.
+
+- Do not recommend destructive remediation purely because
+  a Knowledge Article mentions that action.
+
+- Clearly identify any additional evidence required before
+  remediation.
 
 Do not invent evidence.
 

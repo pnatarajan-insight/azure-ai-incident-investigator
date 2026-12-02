@@ -70,8 +70,21 @@ print()
 
 print("Evidence Correlation")
 print("====================")
-for index, correlation in enumerate(correlations, start=1):
-    print(f"{index}. {correlation}")
+if correlations:
+
+    for index, correlation in enumerate(
+        correlations,
+        start=1
+    ):
+        print(
+            f"{index}. {correlation}"
+        )
+
+else:
+
+    print(
+        "No significant evidence correlation identified."
+    )
 
 evidence = build_evidence(incident)
 
@@ -159,25 +172,52 @@ knowledge_query = (
     f"{incident['azure_resource_type']}"
 )
 
-best_kb = get_best_knowledge(
+knowledge_context = get_best_knowledge(
     knowledge_query
 )
 
-if best_kb:
+print()
+print("Internal Knowledge Retrieval")
+print("============================")
 
-    knowledge_context = {
-        "article": best_kb["file_name"],
-        "relevance_score": best_kb["score"],
-        "matched_words": best_kb["matched_words"],
-        "content": best_kb["content"]
-    }
+
+print(
+    f"Status : "
+    f"{knowledge_context['retrieval_status']}"
+)
+
+
+if (
+    knowledge_context["retrieval_status"]
+    == "matched"
+):
+
+    print(
+        f"Article : "
+        f"{knowledge_context['article']}"
+    )
+
+    print(
+        f"Score : "
+        f"{knowledge_context['relevance_score']}"
+    )
+
+    print(
+        f"Issue Type : "
+        f"{knowledge_context['issue_type']}"
+    )
+
+    print(
+        "Matched Keywords : "
+        f"{knowledge_context['matched_keywords']}"
+    )
 
 else:
 
-    knowledge_context = {
-        "article": None,
-        "message": "No relevant internal knowledge article found."
-    }
+    print(
+        f"Message : "
+        f"{knowledge_context['message']}"
+    )
 #----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 print()
 
@@ -198,7 +238,7 @@ analysis = {
         "findings": findings,
         "overall_risk": overall_risk,
         "recommendations": recommendation,
-        "correlations": correlation,
+        "correlations": correlations,
         "evidence": evidence,
         "azure_monitor": {
             "cpu": cpu_summary

@@ -111,9 +111,21 @@ def correlate_evidence(incident):
     correlations = []
 
     if (
+        incident["cpu_percent"] >= 90
+        and incident["memory_percent"] < 80
+        and incident["pod_restarts"] == 0
+        and incident["http_500_count"] == 0
+    ):
+
+        correlations.append(
+            "High CPU is present without corresponding "
+            "memory pressure, pod restarts, or HTTP 500 errors."
+        )
+    
+    if (
         incident["memory_percent"] > 90
         and incident["pod_restarts"] > 5
-    ):
+    ):  
         correlations.append(
             "High memory utilization is occurring together with repeated pod restarts."
         )

@@ -1,0 +1,16 @@
+{
+    "number": "INC0002001",
+    "short_description": "Azure VM sustained high CPU",
+    "priority": "2",
+    "state": "In Progress",
+    "assignment_group": "Cloud Operations Lab",
+    "configuration_item": "ubuntu-testvm01",
+    "environment": "Lab",
+    "azure_resource_type": "Virtual Machine",
+    "cpu_percent": 93,
+    "memory_percent": 65,
+    "pod_restarts": 0,
+    "http_500_count": 0,
+    "recent_deployment": false,
+    "termination_reason": "No"
+}
